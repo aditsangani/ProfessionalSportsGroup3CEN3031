@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const { makeToken } = require("../middleware/auth");
+const { sendResetEmail } = require("../email");
 const {
   cleanEmail,
   checkNewPassword,
@@ -13,7 +14,6 @@ const {
 
 const router = express.Router();
 
-// POST /api/auth/signup
 router.post("/signup", async function (req, res) {
   const { username, email, password } = req.body;
 
@@ -38,7 +38,6 @@ router.post("/signup", async function (req, res) {
   });
 });
 
-// POST /api/auth/login
 router.post("/login", async function (req, res) {
   const { email, password } = req.body;
 
@@ -58,7 +57,6 @@ router.post("/login", async function (req, res) {
   });
 });
 
-// POST /api/auth/forgot-password
 router.post("/forgot-password", async function (req, res) {
   const body = req.body || {};
   const email = cleanEmail(body.email);
@@ -77,20 +75,16 @@ router.post("/forgot-password", async function (req, res) {
       await user.save();
 
       const link = buildResetLink(process.env.CLIENT_URL, token);
-      console.log("Password reset link:", link);
-      if (process.env.NODE_ENV !== "production") {
-        reply.devResetLink = link;
-      }
+      await sendResetEmail(user.email, link);
     }
 
     res.json(reply);
   } catch (err) {
     console.log("forgot-password error:", err.message);
-    res.status(500).json({ message: "something went wrong, please try again" });
+    res.status(500).json({ message: "could not send reset email, please try again" });
   }
 });
 
-// POST /api/auth/reset-password
 router.post("/reset-password", async function (req, res) {
   const body = req.body || {};
 
