@@ -1,8 +1,15 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
-const crypto = require("crypto");
 const User = require("../models/User");
 const { makeToken } = require("../middleware/auth");
+const {
+  cleanEmail,
+  checkNewPassword,
+  makeResetToken,
+  looksLikeResetToken,
+  hashToken,
+  buildResetLink,
+} = require("../resetRules");
 
 const router = express.Router();
 
@@ -53,53 +60,71 @@ router.post("/login", async function (req, res) {
 
 // POST /api/auth/forgot-password
 router.post("/forgot-password", async function (req, res) {
-  const email = (req.body.email || "").toLowerCase().trim();
-  const user = await User.findOne({ email: email });
-
+  const body = req.body || {};
+  const email = cleanEmail(body.email);
   const reply = { message: "if that email has an account, a reset link was sent" };
 
-  if (user) {
-    const token = crypto.randomBytes(32).toString("hex");
-    user.resetToken = crypto.createHash("sha256").update(token).digest("hex");
-    user.resetTokenExpires = new Date(Date.now() + 60 * 60 * 1000);
-    await user.save();
-
-    const link = "http://localhost:5173/reset-password?token=" + token;
-    console.log("Password reset link:", link);
-    if (process.env.NODE_ENV !== "production") {
-      reply.devResetLink = link;
+  try {
+    let user = null;
+    if (email) {
+      user = await User.findOne({ email: email });
     }
-  }
 
-  res.json(reply);
+    if (user) {
+      const token = makeResetToken();
+      user.resetToken = hashToken(token);
+      user.resetTokenExpires = new Date(Date.now() + 60 * 60 * 1000);
+      await user.save();
+
+      const link = buildResetLink(process.env.CLIENT_URL, token);
+      console.log("Password reset link:", link);
+      if (process.env.NODE_ENV !== "production") {
+        reply.devResetLink = link;
+      }
+    }
+
+    res.json(reply);
+  } catch (err) {
+    console.log("forgot-password error:", err.message);
+    res.status(500).json({ message: "something went wrong, please try again" });
+  }
 });
 
 // POST /api/auth/reset-password
 router.post("/reset-password", async function (req, res) {
-  const { token, password } = req.body;
+  const body = req.body || {};
 
-  if (!token || !password) {
+  if (!body.token || !body.password) {
     return res.status(400).json({ message: "token and new password are needed" });
   }
-  if (password.length < 8) {
-    return res.status(400).json({ message: "password must be at least 8 characters" });
-  }
 
-  const hashed = crypto.createHash("sha256").update(token).digest("hex");
-  const user = await User.findOne({
-    resetToken: hashed,
-    resetTokenExpires: { $gt: new Date() },
-  });
-  if (!user) {
+  const passwordError = checkNewPassword(body.password);
+  if (passwordError) {
+    return res.status(400).json({ message: passwordError });
+  }
+  if (!looksLikeResetToken(body.token)) {
     return res.status(400).json({ message: "this reset link is not valid or has expired" });
   }
 
-  user.passwordHash = await bcrypt.hash(password, 10);
-  user.resetToken = undefined;
-  user.resetTokenExpires = undefined;
-  await user.save();
+  try {
+    const user = await User.findOne({
+      resetToken: hashToken(body.token),
+      resetTokenExpires: { $gt: new Date() },
+    });
+    if (!user) {
+      return res.status(400).json({ message: "this reset link is not valid or has expired" });
+    }
 
-  res.json({ message: "password updated, you can log in now" });
+    user.passwordHash = await bcrypt.hash(body.password, 10);
+    user.resetToken = undefined;
+    user.resetTokenExpires = undefined;
+    await user.save();
+
+    res.json({ message: "password updated, you can log in now" });
+  } catch (err) {
+    console.log("reset-password error:", err.message);
+    res.status(500).json({ message: "something went wrong, please try again" });
+  }
 });
 
 module.exports = router;
