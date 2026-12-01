@@ -1,5 +1,6 @@
 const nodemailer = require("nodemailer");
 
+// emails the password reset link to the user
 async function sendResetEmail(to, link) {
   const gmailUser = process.env.GMAIL_USER;
   const gmailPassword = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");

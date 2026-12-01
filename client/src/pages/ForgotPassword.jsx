@@ -6,12 +6,14 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import PageHeader from "../components/PageHeader";
 
+// the form that asks for an email and sends a reset link
 function ForgotPassword({ onNavigate }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState("");
   const [link, setLink] = useState("");
 
+  // checks the email and asks the backend to send a reset link
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");

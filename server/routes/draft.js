@@ -8,6 +8,7 @@ const { sendToLeague } = require("../socket");
 const router = express.Router();
 
 // POST /api/draft/:leagueId/start  (commissioner only)
+// starts a new draft for the league and only the commissioner can do it
 router.post("/:leagueId/start", requireLogin, async function (req, res) {
   const league = await League.findById(req.params.leagueId);
   if (!league) {
@@ -28,6 +29,7 @@ router.post("/:leagueId/start", requireLogin, async function (req, res) {
 });
 
 // GET /api/draft/:leagueId
+// sends the current draft for the league
 router.get("/:leagueId", requireLogin, async function (req, res) {
   const draft = await Draft.findOne({ leagueId: req.params.leagueId });
   if (!draft) {
@@ -37,6 +39,7 @@ router.get("/:leagueId", requireLogin, async function (req, res) {
 });
 
 // POST /api/draft/:leagueId/pick
+// records a player pick and tells everyone watching
 router.post("/:leagueId/pick", requireLogin, async function (req, res) {
   const { playerId } = req.body;
   if (!playerId) {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { API_URL } from "./context/AuthContext";
 import { api } from "./api";
 
+// loads a draft and keeps it updated live through a websocket
 function useDraftSocket(leagueId, token) {
   const [draft, setDraft] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,7 @@ function useDraftSocket(leagueId, token) {
       return;
     }
 
+    // fetches the current draft once when the page opens
     async function loadDraft() {
       try {
         const data = await api("/api/draft/" + leagueId);
@@ -54,6 +56,7 @@ function useDraftSocket(leagueId, token) {
       }
     }
 
+    // opens the live connection and reconnects if it drops
     function connectSocket() {
       if (!active) {
         return;
@@ -118,6 +121,7 @@ function useDraftSocket(leagueId, token) {
     };
   }, [leagueId, token, refreshNumber]);
 
+  // asks the effect to load the draft again
   function refreshDraft() {
     setRefreshNumber(function (oldNumber) {
       return oldNumber + 1;

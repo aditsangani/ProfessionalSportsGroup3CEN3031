@@ -1,6 +1,7 @@
 // The draft is a snake draft: round 1 goes 1,2,3,4 then round 2 goes 4,3,2,1.
 // Everything here works on a plain object so it is easy to test.
 
+// creates a fresh empty draft for the given teams and rounds
 function startDraft(teamIds, rounds) {
   return {
     teams: teamIds.map(String),
@@ -10,6 +11,7 @@ function startDraft(teamIds, rounds) {
   };
 }
 
+// checks if every pick in the draft has been made
 function isDone(draft) {
   return draft.pickNumber >= draft.teams.length * draft.rounds;
 }

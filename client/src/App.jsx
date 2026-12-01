@@ -20,6 +20,7 @@ const navigation = [
   { page: "settings", label: "Settings" },
 ];
 
+// the main app that shows the login screens or the league screens
 function App() {
   const { user, logout } = useAuth();
   const [page, setPage] = useState(
@@ -30,6 +31,7 @@ function App() {
 
   const resetToken = new URLSearchParams(window.location.search).get("token");
 
+  // switches to another page inside the app and remembers the league
   function openPage(nextPage, selectedLeagueId) {
     if (selectedLeagueId) {
       setLeagueId(selectedLeagueId);
@@ -37,11 +39,13 @@ function App() {
     setLoggedInPage(nextPage);
   }
 
+  // switches between the login, signup and reset screens
   function openLoginPage(nextPage) {
     window.history.replaceState({}, "", "/");
     setPage(nextPage);
   }
 
+  // logs the person out and returns to the login screen
   function handleLogout() {
     logout();
     setLeagueId("");

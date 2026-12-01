@@ -6,6 +6,7 @@ import Card from "../components/Card";
 import FormMessage from "../components/FormMessage";
 import PageHeader from "../components/PageHeader";
 
+// shows the season standings for the selected league
 function Standings({ leagueId }) {
   const { user } = useAuth();
   const [standings, setStandings] = useState([]);
@@ -18,6 +19,7 @@ function Standings({ leagueId }) {
   useEffect(function () {
     let cancelled = false;
 
+    // fetches the standings for the chosen week
     async function loadStandings() {
       setLoading(true);
       setError("");
@@ -59,6 +61,7 @@ function Standings({ leagueId }) {
     };
   }, [leagueId, week, refresh]);
 
+  // triggers a fresh load of the standings
   function handleRefresh() {
     setRefresh(function (current) {
       return current + 1;

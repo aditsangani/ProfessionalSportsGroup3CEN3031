@@ -1,5 +1,6 @@
 const { scoreMany } = require("./scoring");
 
+// pairs teams into matchups and rotates the pairs each week
 function pairTeams(teamIds, week) {
   const teams = teamIds.slice();
   if (teams.length % 2 === 1) {
@@ -30,6 +31,7 @@ function pairTeams(teamIds, week) {
   return pairs;
 }
 
+// adds up the players each team drafted into a team score
 function buildTeamScores(members, usernames, picks, pointsByPlayer) {
   return members.map(function (memberId) {
     const id = String(memberId);
@@ -55,6 +57,7 @@ function buildTeamScores(members, usernames, picks, pointsByPlayer) {
   });
 }
 
+// sorts teams by points from highest to lowest
 function rankTeams(teamScores) {
   return teamScores
     .map(function (team) {
@@ -65,6 +68,7 @@ function rankTeams(teamScores) {
     });
 }
 
+// turns this week pairings into home and away matchups
 function buildMatchups(teamScores, week) {
   const byId = {};
   teamScores.forEach(function (team) {
@@ -80,6 +84,7 @@ function buildMatchups(teamScores, week) {
   });
 }
 
+// gives the fantasy points for a list of games
 function pointsForStats(stats) {
   return scoreMany(stats);
 }

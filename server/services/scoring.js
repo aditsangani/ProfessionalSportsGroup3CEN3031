@@ -1,3 +1,4 @@
+// turns the stats from one game into fantasy points
 function scoreGame(stat) {
   const points = stat.pts || 0;
   const rebounds = stat.reb || 0;
@@ -10,6 +11,7 @@ function scoreGame(stat) {
   return Math.round(total * 100) / 100;
 }
 
+// adds up the fantasy points from a list of games
 function scoreMany(stats) {
   let total = 0;
   for (let i = 0; i < stats.length; i++) {

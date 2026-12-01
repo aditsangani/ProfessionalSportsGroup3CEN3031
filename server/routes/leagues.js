@@ -26,12 +26,14 @@ async function makeUniqueCode() {
 }
 
 // GET /api/leagues
+// lists all the leagues this person belongs to
 router.get("/", requireLogin, async function (req, res) {
   const leagues = await League.find({ members: req.userId });
   res.json(leagues);
 });
 
 // POST /api/leagues
+// creates a new league with this person as the commissioner
 router.post("/", requireLogin, async function (req, res) {
   const { name } = req.body;
   if (!name) {
@@ -49,6 +51,7 @@ router.post("/", requireLogin, async function (req, res) {
 });
 
 // POST /api/leagues/join
+// adds this person to a league using its invite code
 router.post("/join", requireLogin, async function (req, res) {
   const code = (req.body.inviteCode || "").toUpperCase().trim();
 
@@ -75,6 +78,7 @@ router.post("/join", requireLogin, async function (req, res) {
 });
 
 // GET /api/leagues/:id/settings
+// sends the league settings and whether this person runs the league
 router.get("/:id/settings", requireLogin, async function (req, res) {
   const league = await League.findById(req.params.id);
   if (!league) {
@@ -88,6 +92,7 @@ router.get("/:id/settings", requireLogin, async function (req, res) {
 });
 
 // PUT /api/leagues/:id/settings
+// lets the commissioner change the league settings
 router.put("/:id/settings", requireLogin, async function (req, res) {
   const league = await League.findById(req.params.id);
   if (!league) {

@@ -8,6 +8,7 @@ import PageHeader from "./components/PageHeader";
 import FormMessage from "./components/FormMessage";
 import PlayerSearch from "./PlayerSearch";
 
+// works out which team picks next, or null when the draft is over
 function whoIsOnTheClock(draft) {
   if (!draft || !draft.teams || draft.teams.length === 0) {
     return null;
@@ -29,6 +30,7 @@ function whoIsOnTheClock(draft) {
   return draft.teams[teamCount - 1 - spot];
 }
 
+// shows the live draft board and lets people make their picks
 function DraftRoom({ leagueId }) {
   const { token, user } = useAuth();
 
@@ -44,6 +46,7 @@ function DraftRoom({ leagueId }) {
   const [message, setMessage] = useState("");
   const [picking, setPicking] = useState(false);
 
+  // sends a pick to the backend and updates the draft
   async function pickPlayer(playerName) {
     if (picking || !draft) {
       return false;

@@ -1,5 +1,6 @@
 import React from "react";
 
+// a simple box with an optional title
 function Card({ title, children, className }) {
   return (
     <section className={["panel", className].filter(Boolean).join(" ")}>

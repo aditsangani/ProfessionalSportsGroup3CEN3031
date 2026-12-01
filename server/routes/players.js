@@ -4,6 +4,7 @@ const balldontlie = require("../services/balldontlie");
 
 const router = express.Router();
 
+// turns an API player into the few fields the app needs
 function simplify(player) {
   let team = "";
   if (player.team) {
@@ -17,6 +18,7 @@ function simplify(player) {
   };
 }
 
+// searches NBA players by name
 router.get("/search", requireLogin, async function (req, res) {
   const q = (req.query.q || "").trim();
   if (q.length < 2) {
@@ -31,6 +33,7 @@ router.get("/search", requireLogin, async function (req, res) {
   }
 });
 
+// sends one player found by their id
 router.get("/:id", requireLogin, async function (req, res) {
   try {
     const result = await balldontlie.getPlayer(req.params.id);

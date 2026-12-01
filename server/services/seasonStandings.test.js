@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { decideWinner, addWinners, buildSeasonStandings } = require("./seasonStandings");
 
+// makes a fake team for the tests
 function makeTeam(id, name, score) {
   return { team: id, username: name, score: score, players: [] };
 }

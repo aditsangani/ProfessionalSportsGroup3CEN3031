@@ -1,5 +1,6 @@
 import React from "react";
 
+// a labeled input that can also show an error message
 function FormField({ label, name, type, value, onChange, error, placeholder }) {
   return (
     <div className="form-field">

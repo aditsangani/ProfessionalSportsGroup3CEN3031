@@ -1,5 +1,6 @@
 // each function gives back an object of errors. empty object means everything is fine.
 
+// checks the signup form and returns any field errors
 export function checkSignup(values) {
   const errors = {};
 

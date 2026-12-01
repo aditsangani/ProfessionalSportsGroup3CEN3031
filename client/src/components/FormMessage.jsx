@@ -1,5 +1,6 @@
 import React from "react";
 
+// shows a short message, or nothing when there is no text
 function FormMessage({ text }) {
   if (!text) {
     return null;

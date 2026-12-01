@@ -6,6 +6,7 @@ import Button from "../components/Button";
 import PageHeader from "../components/PageHeader";
 import FormMessage from "../components/FormMessage";
 
+// shows the players this user has drafted
 function Roster({ leagueId }) {
   const { user, token } = useAuth();
 

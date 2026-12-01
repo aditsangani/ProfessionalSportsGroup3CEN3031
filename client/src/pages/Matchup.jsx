@@ -5,6 +5,7 @@ import Card from "../components/Card";
 import FormMessage from "../components/FormMessage";
 import PageHeader from "../components/PageHeader";
 
+// shows one team score and players for a matchup
 function TeamCard({ team, winner }) {
   const name = team.username || "Team " + String(team.team).slice(-4);
   const players = Array.isArray(team.players) ? team.players : [];
@@ -29,6 +30,7 @@ function TeamCard({ team, winner }) {
   );
 }
 
+// shows the matchups for this week in the selected league
 function Matchup({ leagueId }) {
   const [matchups, setMatchups] = useState([]);
   const [week, setWeek] = useState(1);
@@ -40,6 +42,7 @@ function Matchup({ leagueId }) {
   useEffect(function () {
     let cancelled = false;
 
+    // fetches the matchups for the chosen week
     async function loadMatchups() {
       setLoading(true);
       setError("");
@@ -81,6 +84,7 @@ function Matchup({ leagueId }) {
     };
   }, [leagueId, week, refresh]);
 
+  // triggers a fresh load of the matchups
   function handleRefresh() {
     setRefresh(function (current) {
       return current + 1;

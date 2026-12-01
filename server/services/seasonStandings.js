@@ -1,5 +1,6 @@
 const { buildMatchups } = require("./leagueScores");
 
+// says which team won, or tie when the scores are equal
 function decideWinner(home, away) {
   if (home.score > away.score) {
     return home.team;
@@ -10,6 +11,7 @@ function decideWinner(home, away) {
   return "tie";
 }
 
+// adds the winner to each matchup
 function addWinners(matchups) {
   return matchups.map(function (matchup) {
     return {
@@ -20,6 +22,7 @@ function addWinners(matchups) {
   });
 }
 
+// starts a fresh win-loss record for a team
 function newRecord(team) {
   return {
     team: team.team,
@@ -31,6 +34,7 @@ function newRecord(team) {
   };
 }
 
+// adds up every week into wins, losses, ties and points
 function buildSeasonStandings(weeklyTeams) {
   const records = {};
 

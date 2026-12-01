@@ -7,16 +7,19 @@ import Button from "./components/Button";
 import Card from "./components/Card";
 import PageHeader from "./components/PageHeader";
 
+// the signup form that checks fields and creates the account
 function SignupForm() {
   const { saveLogin } = useAuth();
   const [values, setValues] = useState({ username: "", email: "", password: "", confirm: "" });
   const [errors, setErrors] = useState({});
   const [serverMessage, setServerMessage] = useState("");
 
+  // updates the form values as the person types
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
   }
 
+  // checks the form, creates the account, and shows any server error
   async function handleSubmit(event) {
     event.preventDefault();
     setServerMessage("");

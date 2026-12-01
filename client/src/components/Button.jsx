@@ -1,5 +1,6 @@
 import React from "react";
 
+// a reusable button with a primary or secondary look
 function Button({ children, onClick, type, disabled, variant, className }) {
   const classes = ["button", variant === "secondary" ? "button-secondary" : "button-primary", className].filter(Boolean).join(" ");
 

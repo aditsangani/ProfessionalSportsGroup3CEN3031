@@ -14,6 +14,7 @@ const {
 
 const router = express.Router();
 
+// creates a new account and logs the person in
 router.post("/signup", async function (req, res) {
   const { username, email, password } = req.body;
 
@@ -38,6 +39,7 @@ router.post("/signup", async function (req, res) {
   });
 });
 
+// checks the email and password and logs the person in
 router.post("/login", async function (req, res) {
   const { email, password } = req.body;
 
@@ -57,6 +59,7 @@ router.post("/login", async function (req, res) {
   });
 });
 
+// makes a reset link and emails it when the account exists
 router.post("/forgot-password", async function (req, res) {
   const body = req.body || {};
   const email = cleanEmail(body.email);
@@ -85,6 +88,7 @@ router.post("/forgot-password", async function (req, res) {
   }
 });
 
+// saves a new password if the reset link is still valid
 router.post("/reset-password", async function (req, res) {
   const body = req.body || {};
 

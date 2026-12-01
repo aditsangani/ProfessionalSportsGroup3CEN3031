@@ -6,6 +6,7 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import PageHeader from "../components/PageHeader";
 
+// lets the commissioner view and change the league settings
 function LeagueSettings({ leagueId }) {
   const [values, setValues] = useState(null);
   const [isCommissioner, setIsCommissioner] = useState(false);
@@ -17,6 +18,7 @@ function LeagueSettings({ leagueId }) {
   useEffect(function () {
     let cancelled = false;
 
+    // fetches the settings and whether this person is the commissioner
     async function loadSettings() {
       setLoading(true);
       setValues(null);
@@ -58,17 +60,20 @@ function LeagueSettings({ leagueId }) {
     };
   }, [leagueId]);
 
+  // updates the settings form as the person edits
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
     setSaved("");
     setError("");
   }
 
+  // checks that a value is a whole number inside a range
   function isWholeNumberInRange(value, min, max) {
     const number = Number(value);
     return value !== "" && Number.isInteger(number) && number >= min && number <= max;
   }
 
+  // checks the settings and saves them to the backend
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");

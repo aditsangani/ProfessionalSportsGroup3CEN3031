@@ -4,6 +4,7 @@ import Card from "./components/Card";
 import Button from "./components/Button";
 import FormMessage from "./components/FormMessage";
 
+// lets the user search for a player and draft them
 function PlayerSearch({ onPick, canPick, takenPlayers }) {
   const [query, setQuery] = useState("");
   const [players, setPlayers] = useState([]);
@@ -11,6 +12,7 @@ function PlayerSearch({ onPick, canPick, takenPlayers }) {
   const [searching, setSearching] = useState(false);
   const [picking, setPicking] = useState(false);
 
+  // asks the backend for players that match the search text
   async function handleSearch(event) {
     event.preventDefault();
 
@@ -45,6 +47,7 @@ function PlayerSearch({ onPick, canPick, takenPlayers }) {
     }
   }
 
+  // drafts the chosen player and shows the result
   async function handlePick(player) {
     if (!canPick || picking) {
       return;

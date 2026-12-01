@@ -1,5 +1,6 @@
 import React from "react";
 
+// shows the page title with an optional small label and subtitle
 function PageHeader({ title, subtitle, eyebrow }) {
   return (
     <header className="page-header">

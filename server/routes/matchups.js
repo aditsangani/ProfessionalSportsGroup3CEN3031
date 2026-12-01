@@ -7,6 +7,7 @@ const { addWinners } = require("../services/seasonStandings");
 
 const router = express.Router();
 
+// sends the matchups for the week with a winner for each
 router.get("/:leagueId", requireLogin, async function (req, res) {
   const week = readWeek(req.query);
 

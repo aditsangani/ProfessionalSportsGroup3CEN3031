@@ -8,6 +8,7 @@ const MAX_WEEK = 20;
 
 const router = express.Router();
 
+// adds up every week so far and sends the season standings
 router.get("/:leagueId", requireLogin, async function (req, res) {
   const week = readWeek(req.query);
 

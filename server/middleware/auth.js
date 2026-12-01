@@ -20,6 +20,7 @@ function requireLogin(req, res, next) {
   }
 }
 
+// creates a login token for this user that lasts one week
 function makeToken(userId) {
   return jwt.sign({ userId: userId }, SECRET, { expiresIn: "7d" });
 }

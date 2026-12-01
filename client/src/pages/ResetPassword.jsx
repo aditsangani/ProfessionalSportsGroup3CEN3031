@@ -6,16 +6,19 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import PageHeader from "../components/PageHeader";
 
+// the form where the user sets a new password
 function ResetPassword({ token, onNavigate }) {
   const [values, setValues] = useState({ password: "", confirm: "" });
   const [errors, setErrors] = useState({});
   const [serverMessage, setServerMessage] = useState("");
   const [done, setDone] = useState(false);
 
+  // updates the password fields as the person types
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
   }
 
+  // checks the passwords and sends the new one to the backend
   async function handleSubmit(event) {
     event.preventDefault();
     setServerMessage("");

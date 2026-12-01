@@ -6,16 +6,19 @@ import Button from "./components/Button";
 import Card from "./components/Card";
 import PageHeader from "./components/PageHeader";
 
+// the login form that checks fields and calls the backend
 function LoginForm({ onNavigate }) {
   const { saveLogin } = useAuth();
   const [values, setValues] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [serverMessage, setServerMessage] = useState("");
 
+  // updates the form values as the person types
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
   }
 
+  // checks the form, logs in, and shows any server error
   async function handleSubmit(event) {
     event.preventDefault();
     setServerMessage("");

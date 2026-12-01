@@ -1,12 +1,15 @@
+// checks if the league already has all the teams it allows
 function isLeagueFull(league) {
   return league.members.length >= league.settings.maxTeams;
 }
 
+// checks that a value is a whole number inside a range
 function isWholeNumber(value, min, max) {
   const n = Number(value);
   return Number.isInteger(n) && n >= min && n <= max;
 }
 
+// returns a list of problems with the league settings
 function checkSettings(body, memberCount) {
   const errors = [];
 

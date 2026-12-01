@@ -4,6 +4,7 @@ const User = require("../models/User");
 const { getPlayerStats, getStatsSource } = require("./stats");
 const { pointsForStats, buildTeamScores } = require("./leagueScores");
 
+// builds every team score for one week of the league
 async function loadScores(leagueId, userId, week) {
   const league = await League.findById(leagueId);
   if (!league) {
@@ -46,6 +47,7 @@ async function loadScores(leagueId, userId, week) {
   };
 }
 
+// reads the week number from the URL and defaults to week 1
 function readWeek(query) {
   const week = parseInt(query.week, 10);
   if (isNaN(week) || week < 1) {

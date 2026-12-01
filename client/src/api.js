@@ -1,5 +1,6 @@
 import { API_URL } from "./context/AuthContext";
 
+// calls the backend with the saved login token and handles errors
 export async function api(path, options) {
   const settings = options || {};
   const token = localStorage.getItem("token");

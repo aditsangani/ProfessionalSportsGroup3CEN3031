@@ -1,5 +1,6 @@
 const balldontlie = require("./balldontlie");
 
+// turns a name into a number so the same name gets the same stats
 function hashName(name) {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
@@ -8,11 +9,13 @@ function hashName(name) {
   return hash;
 }
 
+// makes the next number in a repeatable random sequence
 function pickNumber(seed, min, max) {
   const next = (seed * 48271) % 2147483647;
   return { seed: next, value: min + (next % (max - min + 1)) };
 }
 
+// makes up three fake games that stay the same for a player and week
 function sampleStats(playerName, week) {
   const games = [];
   let seed = hashName(playerName + "-week-" + week) + 1;
@@ -39,10 +42,12 @@ function sampleStats(playerName, week) {
   return games;
 }
 
+// turns a date into the YYYY-MM-DD text the API expects
 function formatDate(date) {
   return date.toISOString().slice(0, 10);
 }
 
+// gets real game stats for a player in the chosen week
 async function realStats(playerName, week) {
   const found = await balldontlie.searchPlayers(playerName);
   if (found.data.length === 0) {
@@ -58,10 +63,12 @@ async function realStats(playerName, week) {
   return result.data;
 }
 
+// says whether to use real NBA stats or sample stats
 function getStatsSource() {
   return process.env.STATS_SOURCE === "balldontlie" ? "balldontlie" : "sample";
 }
 
+// gets stats from the real API or from the sample maker
 async function getPlayerStats(playerName, week) {
   if (getStatsSource() === "balldontlie") {
     return realStats(playerName, week);

@@ -6,6 +6,7 @@ import FormField from "../components/FormField";
 import FormMessage from "../components/FormMessage";
 import PageHeader from "../components/PageHeader";
 
+// the overview page for creating, joining and managing leagues
 function Home({ onOpen, activeLeagueId, onSelectLeague }) {
   const { user } = useAuth();
   const [leagues, setLeagues] = useState([]);
@@ -21,6 +22,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
   const [previewError, setPreviewError] = useState("");
   const [previewRefresh, setPreviewRefresh] = useState(0);
 
+  // checks if the draft has started for a league
   async function getDraftStatus(id) {
     try {
       await api("/api/draft/" + id);
@@ -30,6 +32,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     }
   }
 
+  // loads the leagues this person is in with each draft status
   async function loadLeagues() {
     setLoading(true);
     setMessage("");
@@ -80,6 +83,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
       return;
     }
 
+    // loads a small preview of standings and matchups
     async function loadPreview() {
       setPreviewLoading(true);
       try {
@@ -106,6 +110,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     return function () { cancelled = true; };
   }, [activeId, activeStatus, previewRefresh]);
 
+  // creates a new league from the form
   async function handleCreate(event) {
     event.preventDefault();
     if (!name.trim()) {
@@ -131,6 +136,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     }
   }
 
+  // joins a league using the invite code
   async function handleJoin(event) {
     event.preventDefault();
     if (!inviteCode.trim()) {
@@ -157,6 +163,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     }
   }
 
+  // starts the draft for a league this person runs
   async function handleStart(league) {
     if (saving || league.members.length < 2) {
       return;
@@ -178,6 +185,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     }
   }
 
+  // turns a draft status code into friendly text
   function statusText(status) {
     if (status === "started") return "Draft started";
     if (status === "waiting") return "Waiting for draft";
@@ -185,6 +193,7 @@ function Home({ onOpen, activeLeagueId, onSelectLeague }) {
     return "Checking status";
   }
 
+  // selects a league and opens one of its pages
   function openLeaguePage(page, id) {
     onSelectLeague(id);
     onOpen(page, id);
